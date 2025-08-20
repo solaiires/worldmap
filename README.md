@@ -3,5 +3,7 @@
 ## D280 – JAVASCRIPT PROGRAMMING
 Welcome to JavaScript Programming! 
 For specific task instructions and requirements for this assessment, please refer to the course page.
- 
 
+My student ID: 012684433
+Angular version: 20.1.6
+Node: 22.13.1
