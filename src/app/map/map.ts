@@ -12,7 +12,7 @@ import { WorldBank, Country } from '../world-bank';
 export class Map {
   @ViewChild('mapSvg', { static: false }) mapSvg!: ElementRef<HTMLObjectElement>;
   private worldBank = inject(WorldBank);
-  private cdr = inject(ChangeDetectorRef);   // ⬅️ add this
+  private cdr = inject(ChangeDetectorRef);
 
   private selectedCountryId: string | null = null;
   selectedCountry: Country | null = null;
