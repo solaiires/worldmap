@@ -12,7 +12,7 @@
 
   <!-- country info -->
   <div class="info-column">
-    <div *ngIf="selectedCountry as country; else noSelection">
+    <div *ngIf="selectedCountry as country; else noSelection" class = "country-card">
       <h3>{{ country.name }}</h3>
       <p><strong>Capital:</strong> {{ country.capitalCity || 'N/A' }}</p>
       <p><strong>Region:</strong> {{ country.region.value }}</p>
@@ -22,7 +22,7 @@
     </div>
 
     <ng-template #noSelection>
-      <p>Click a country to see information about it!</p>
+      <p class = "placeholder">Click a country to see information about it!</p>
     </ng-template>
   </div>
 </div>

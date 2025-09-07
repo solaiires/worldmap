@@ -21,7 +21,18 @@ export class Map {
     const svgDoc = this.mapSvg.nativeElement.contentDocument;
     if (!svgDoc) return;
 
+    console.log('SVG loaded');
+
     svgDoc.querySelectorAll('path').forEach(path => {
+      path.style.cursor = 'pointer';
+
+      // hover
+      path.addEventListener('mouseover', () => {
+        path.setAttribute('opacity', '0.8');
+      });
+      path.addEventListener('mouseout', () => {
+        path.setAttribute('opacity', '1');
+      });
       path.addEventListener('click', () => this.onCountryClick(path.id));
     });
   }
@@ -31,21 +42,22 @@ export class Map {
 
     const svgDoc = this.mapSvg.nativeElement.contentDocument;
 
-    // reset highlight, because this was keeping each country highlighted before
+    // reset previous highlight
     if (this.selectedCountryId) {
       svgDoc?.getElementById(this.selectedCountryId)?.setAttribute('fill', '');
     }
 
-    // highlight new country
-    svgDoc?.getElementById(countryCode)?.setAttribute('fill', 'orange');
+    // highlight the new country
+    svgDoc?.getElementById(countryCode)?.setAttribute('fill', '#ff0080ff');
     this.selectedCountryId = countryCode;
 
-    // get new details
+    // fetch details from api
     this.worldBank.getCountryByCode(countryCode.toLowerCase()).subscribe({
       next: ([, data]) => {
         if (data && data.length > 0) {
           this.selectedCountry = data[0];
           console.log('Country details:', this.selectedCountry);
+
           this.cdr.detectChanges();
         }
       },
