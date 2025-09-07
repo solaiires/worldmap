@@ -1,0 +1,16 @@
+.layout {
+  display: flex;
+  gap: 20px;
+}
+
+.map-column {
+  flex: 2; /* map takes up more space */
+}
+
+.info-column {
+  flex: 1;
+  max-height: 600px;
+  overflow-y: auto;
+  border-left: 1px solid #ddd;
+  padding-left: 10px;
+}
