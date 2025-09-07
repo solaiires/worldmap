@@ -8,6 +8,9 @@ import { CountryInfo } from './country-info/country-info';
 export const routes: Routes = [
     { path: 'home', component: HomeHome },
       { path: '', redirectTo: '/map', pathMatch: 'full' },
-      { path: 'map', component: Map},
-      { path: '', component: CountryInfo}
+      { path: 'map', component: Map,
+        children: [
+          { path: 'countries', component: CountryInfo }
+        ]
+      }
 ];
