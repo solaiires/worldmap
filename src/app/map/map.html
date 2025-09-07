@@ -1,12 +1,28 @@
 <div class="layout">
   <!-- map -->
   <div class="map-column">
-    <object type="image/svg+xml" data="map-image.svg" width="100%" height="600px">
+    <object #mapSvg
+            type="image/svg+xml"
+            data="map-image.svg"
+            width="100%"
+            height="600px"
+            (load)="onSvgLoad()">
     </object>
   </div>
 
   <!-- country info -->
   <div class="info-column">
-    <app-country-info></app-country-info>
+    <div *ngIf="selectedCountry as country; else noSelection">
+      <h3>{{ country.name }}</h3>
+      <p><strong>Capital:</strong> {{ country.capitalCity || 'N/A' }}</p>
+      <p><strong>Region:</strong> {{ country.region.value }}</p>
+      <p><strong>Income Level:</strong> {{ country.incomeLevel.value }}</p>
+      <p><strong>Latitude:</strong> {{ country.latitude }}</p>
+      <p><strong>Longitude:</strong> {{ country.longitude }}</p>
+    </div>
+
+    <ng-template #noSelection>
+      <p>Click a country to see information about it!</p>
+    </ng-template>
   </div>
 </div>

@@ -4,7 +4,7 @@
 }
 
 .map-column {
-  flex: 2; /* map takes up more space */
+  flex: 2;
 }
 
 .info-column {

@@ -17,11 +17,17 @@ export interface Country {
   providedIn: 'root',
 })
 export class WorldBank {
-  private readonly apiUrl = 'https://api.worldbank.org/v2/country?format=json&per_page=300';
+  private readonly apiUrl = 'https://api.worldbank.org/v2/country';
 
   constructor(private http: HttpClient) {}
 
+  // get all countries
   getAllCountries(): Observable<[any, Country[]]> {
-    return this.http.get<[any, Country[]]>(this.apiUrl);
+    return this.http.get<[any, Country[]]>(`${this.apiUrl}?format=json&per_page=300`);
+  }
+
+  // get details for a single country by its ISO code
+  getCountryByCode(code: string): Observable<[any, Country[]]> {
+    return this.http.get<[any, Country[]]>(`${this.apiUrl}/${code}?format=json`);
   }
 }
